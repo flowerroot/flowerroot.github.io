@@ -25,25 +25,30 @@ toc_sticky: true
 
 ### 머신비전 주요 하드웨어 및 소프트웨어 계통도
 
-| 업체명                    | 제품명                                      |     구분      | 비고                               |
-| :------------------------ | :------------------------------------------ | :-----------: | :--------------------------------- |
-| **Euresys**               | Open eVision                                | Library / S/W | Image Processing                   |
-|                           | eGrabber                                    | Driver / SDK  | GenTL                              |
-| **Matrox**                | MIL Library                                 |    Library    | Image Processing                   |
-|                           | MIL Configurator                            |      S/W      | Cam Set                            |
-|                           | Matrox Intellicam                           |      S/W      | Cam Live                           |
-|                           | Rapixo (Frame Grabber)                      |  H/W / Board  | Cam 제어 및 취득 Library / `*.dcf` |
-| **Teledyne DALSA**        | Sapera CamExpert                            |      S/W      | Cam 제어 및 취득 Library / `*.ccf` |
-|                           | Sapera Explorer                             |    제어판     |                                    |
-|                           | Sapera Z-Expert<br>(Z-Trak Profile Sensors) |   3D 측정용   |                                    |
-|                           | Sapera LT                                   |      SDK      | Image Processing                   |
-| **MVTec Software**        | HALCON                                      |    Library    |                                    |
-| **NVIDIA**                | CUDA                                        |      SDK      | Memory 관리                        |
-|                           | CUDNN                                       |      SDK      | Library                            |
-|                           | TensorRT                                    |      SDK      | Inference Engine                   |
-| **Hikrobot**              | MVS_STD                                     |      S/W      | Cam Set, Live                      |
-| **Intel / OpenCV.org**    | OpenCV                                      |    Library    | Image Processing                   |
-| **미국 국립보건원 (NIH)** | ImageJ                                      |      S/W      | Image Processing                   |
+| 업체명                    | 제품명                                      |     구분      | 비고                             |
+| :------------------------ | :------------------------------------------ | :-----------: | :------------------------------- |
+| **Euresys**               | Open eVision                                |    Library    | Image Processing                 |
+|                           | Open eVision Studio                         |      S/W      | Image Processing                 |
+|                           | eGrabber                                    |      SDK      | GenTL                            |
+|                           | Coaxlink                                    | Frame Grabber | Image Grab / *.js *.txt          |
+| **Matrox**                | MIL Library                                 |      SDK      | Image Processing                 |
+|                           | MIL Configurator                            |      S/W      | Cam Set                          |
+|                           | Matrox Intellicam                           |      S/W      | Cam Live                         |
+|                           | Rapixo                                      | Frame Grabber | Image Grab / *.dcf               |
+| **Teledyne DALSA**        | Sapera CamExpert                            |      S/W      | Cam Set, Live                    |
+|                           | Sapera Explorer                             |      S/W      |                                  |
+|                           | Sapera Z-Expert<br>(Z-Trak Profile Sensors) |      S/W      |                                  |
+|                           | Sapera LT                                   |      SDK      | Image Processing                 |
+|                           | Xtium                                       | Frame Grabber | Image Grab / *.ccf               |
+| **Hikrobot**              | MVS_STD                                     |      SDK      | Cam Set, Live                    |
+|                           | MV-GEC                                      | Frame Grabber |                                  |
+| **MVTec Software**        | HALCON                                      |    Library    | Image Processing                 |
+|                           | Hdevelop                                    |      S/W      | Image Processing                 |
+| **Intel / OpenCV.org**    | OpenCV                                      |    Library    | Image Processing                 |
+| **미국 국립보건원 (NIH)** | ImageJ                                      |      S/W      | Image Processing                 |
+| **NVIDIA**                | CUDA                                        |      SDK      | 병렬 연산 가속                   |
+|                           | CUDNN                                       |    Library    | Deep Learning 연산 가속          |
+|                           | TensorRT                                    |      SDK      | Deep Learning 추론 최적화 Engine |
 
 
 
