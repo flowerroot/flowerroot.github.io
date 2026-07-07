@@ -64,12 +64,12 @@ toc_sticky: true
 
 ### 인터페이스 표준 및 하드웨어/소프트웨어 통신 규격
 
-|  구분   |         용도          | 규격명                                     |   방식   |         Version         |     속도 (Gbps)      | 장점            | 단점                                                         |
-| :-----: | :-------------------: | :----------------------------------------- | :------: | :---------------------: | :------------------: | :-------------- | :----------------------------------------------------------- |
-| **H/W** | Cam -> PC<br>(Image)  | GigE / GigE Vision                         | Ethernet | GigE<br>5GigE<br>10GigE |     1<br>5<br>10     | 저렴            | CPU 점유율 높음,<br>대용량 초고속 한계,<br>실시간성 (지연시간) 저하 |
-|         |                       | CoaxPress (CXP)                            |   동축   |     CXP-6<br>CXP-12     | 6.25 * x<br>12.5 * x | CPU 점유율 낮음 | 비쌈 (Grabber 필수),<br>Cable 유연성 낮음 (기동성 저하)      |
-| **S/W** | S/W -> Cam<br>(제어)  | GenICam<br>(Generic Interface for Cameras) |   XML    |                         |                      |                 |                                                              |
-|         | Cam -> S/W<br>(Image) | GenTL<br>(Generic Transport Layer)         |   cti    |                         |                      |                 |                                                              |
+|      구분      |              용도               | 규격명                                     |   방식   |         Version         |     속도 (Gbps)      | 장점            | 단점                                                         |
+| :------------: | :-----------------------------: | :----------------------------------------- | :------: | :---------------------: | :------------------: | :-------------- | :----------------------------------------------------------- |
+|  **하드웨어**  |    카메라 -> PC<br>(이미지)     | GigE / GigE Vision                         | Ethernet | GigE<br>5GigE<br>10GigE |     1<br>5<br>10     | 저렴            | CPU 점유율 높음,<br>대용량 초고속 한계,<br>실시간성 (지연시간) 저하 |
+|                |                                 | CoaxPress (CXP)                            |   동축   |     CXP-6<br>CXP-12     | 6.25 * x<br>12.5 * x | CPU 점유율 낮음 | 비쌈 (Grabber 필수),<br>케이블 유연성 낮음 (기동성 저하)     |
+| **소프트웨어** | 소프트웨어 -> 카메라<br>(제어)  | GenICam<br>(Generic Interface for Cameras) |   XML    |                         |                      |                 |                                                              |
+|                | 카메라 -> 소프트웨어<br>(Image) | GenTL<br>(Generic Transport Layer)         |   cti    |                         |                      |                 |                                                              |
 
 
 
