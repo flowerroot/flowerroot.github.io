@@ -7,8 +7,6 @@ toc: true
 toc_sticky: true
 ---
 
-
-
 작성일: 2026-12-08
 대상 프로젝트: `D:\_LGD_NJ_Cell_AVS\02_Program\AVS_Source_Classify\AvsApp` (VS2017 / MFC / x64)
 캡처 자료: `261208_AVS_Script.pptx` (55장)
@@ -42,8 +40,8 @@ toc_sticky: true
 
 ### 1-2. Lexilla
 
-1. https://www.scintilla.org/Lexilla.html → **Download**
-2. **Source Code** 의 `zip format` 선택 (Release 5.6.0)
+1. https://www.scintilla.org/Lexilla.html (Lexilla 소개 페이지) → **Download** (다운로드 안내 페이지 이동)
+2. **Source Code** 의 `zip format` 선택 → **`Lexilla.zip`** 다운로드 (Release 5.6.0)
 3. 압축 해제 위치: `C:\Users\Administrator\Downloads\SCRIPT\`
    - **Scintilla 폴더와 같은 상위 경로에 풀어야 함** (Lexilla가 `../scintilla/include` 를 참조). 상위 폴더 이름은 무관 (PPT 39번 슬라이드).
    - 결과: `SCRIPT\scintilla`, `SCRIPT\lexilla`
@@ -199,6 +197,23 @@ protected:
 | `SetRuleText()`             | 문자열을 UTF-8로 변환해 `SCI_SETTEXT` (Scintilla가 없으면 기존 `m_EditInput` 으로 폴백) |
 | `GetRuleText()`             | `SCI_GETLENGTH`/`SCI_GETTEXT` 로 읽어 CString 변환 (폴백 동일) |
 
+**줄 번호 표시 (CreateScintilla() 안에 추가, 새 함수 아님)**
+
+`CreateScintilla()`의 `ApplyLuaLexer();` 호출 **바로 뒤**에 추가:
+
+```cpp
+// 줄 번호 표시 (0번 여백)
+m_wndSci.SendMessage(SCI_SETMARGINTYPEN, 0, SC_MARGIN_NUMBER);
+const LRESULT nMarginWidth = m_wndSci.SendMessage(SCI_TEXTWIDTH, STYLE_LINENUMBER, reinterpret_cast<LPARAM>("_99"));
+m_wndSci.SendMessage(SCI_SETMARGINWIDTHN, 0, static_cast<LPARAM>(nMarginWidth));
+m_wndSci.SendMessage(SCI_STYLESETFORE, STYLE_LINENUMBER, RGB(128, 128, 128));
+m_wndSci.SendMessage(SCI_STYLESETBACK, STYLE_LINENUMBER, RGB(240, 240, 240));
+```
+
+- 폭은 문자열 `"_99"` 의 픽셀 폭으로 계산 (폰트가 바뀌어도 자동으로 맞음). 99줄까지 표시되고, 100줄 이상이면 번호가 잘려 보일 수 있음. 필요하면 `"_999"` 로 변경 (폭이 넓어짐).
+- **위치가 중요**: `ApplyLuaLexer()` 안의 `SCI_STYLECLEARALL` 이 모든 스타일을 초기화하므로, 줄 번호 스타일(`STYLE_LINENUMBER`)은 그 호출 **이후**에 설정해야 함. Lexilla 로드에 실패해 `ApplyLuaLexer()` 가 일찍 끝나도 줄 번호는 표시됨.
+- 이 기능을 넣기 전에 찍은 최종 확인 캡처(PPT 55번)에는 줄 번호가 보이지 않음.
+
 **`OnInitDialog()`**: `InitPropList()` 호출 **이전**에 `CreateScintilla();` 추가.
 
 **기존 코드 치환 (이 파일 안에서만)**
@@ -256,6 +271,7 @@ if (pMsg->wParam == VK_TAB) {
 - [x] Enter 개행, Tab 입력
 - [x] `defa` 입력 시 Feature 자동완성 팝업 (DefectJudge, DefectPolarity, DefectType 등)
 - [x] Lua 키워드/숫자/문자열/주석 색상, Feature 이름 강조
+- [x] 왼쪽 여백에 줄 번호 표시 (99줄까지)
 - [x] Write 버튼 활성화/저장, Check 버튼 동작
 
 ---
@@ -268,6 +284,7 @@ if (pMsg->wParam == VK_TAB) {
 4. Feature 강조는 Lexilla Lua lexer의 키워드 set 4(`SCE_LUA_WORD5`)에 매핑. 현재 환경에서 정상 동작 확인했지만, Lexilla 버전을 올릴 경우 매핑이 바뀌지 않았는지 재확인 필요.
 5. `FeatureList.json` 위치는 현재 exe 폴더. 레시피별/공용 경로로 옮길지는 미결정.
 6. Debug 구성의 추가 포함 디렉터리 반영 여부 확인 필요 (4장).
+7. 줄 번호 폭은 `"_99"` 기준이라 100줄 이상이면 번호가 잘려 보임. 필요 시 `"_999"` 로 변경.
 
 ---
 
@@ -302,6 +319,7 @@ if (pMsg->wParam == VK_TAB) {
 - [ ] 기존 레시피의 Rule 텍스트가 그대로 표시되는지 확인
 - [ ] Enter 개행 / Tab 동작
 - [ ] Feature 이름 앞 글자 입력 시 자동완성 팝업 표시
+- [ ] 왼쪽 여백에 줄 번호 표시 (줄 번호가 없으면 `CreateScintilla()` 의 줄 번호 코드 누락 빌드)
 - [ ] Lua 키워드 색상 강조 표시 (표시되지 않으면 `Lexilla.dll` 누락/로드 실패 의심: 에디터는 뜨지만 색상이 없음)
 - [ ] Write → 저장 후 레시피 폴더의 `Classify.json` 갱신 확인
 - [ ] 프로그램 재시작 후 Rule 다시 로드 확인
